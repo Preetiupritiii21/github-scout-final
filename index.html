@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GitHub Scout Pro</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body id="body" class="bg-gray-100 min-h-screen transition-all duration-300">
+
+    <div class="max-w-6xl mx-auto px-4 py-10">
+
+        <!-- Header -->
+        <div class="text-center mb-10">
+
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">
+                GitHub Scout 🚀
+            </h1>
+
+            <p class="text-gray-600 text-lg">
+                Analyze GitHub Profiles Like a Pro Developer
+            </p>
+
+        </div>
+
+        <!-- Search Section -->
+        <div class="flex flex-col md:flex-row gap-4 mb-8">
+
+            <input type="text" id="username" placeholder="Enter GitHub Username"
+                class="flex-1 p-4 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-blue-500">
+
+            <button onclick="getUser()"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold">
+                Search
+            </button>
+
+            <button onclick="toggleDarkMode()" class="bg-gray-900 text-white px-6 py-4 rounded-xl">
+                🌙
+            </button>
+
+        </div>
+
+        <!-- Loader -->
+        <div id="loader" class="hidden text-center py-10">
+
+            <div class="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto"></div>
+
+            <p class="mt-4 text-gray-600">
+                Fetching GitHub Data...
+            </p>
+
+        </div>
+
+        <!-- Error -->
+        <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl mb-8">
+            User Not Found
+        </div>
+
+        <!-- Result Section -->
+        <div id="result" class="hidden space-y-6">
+
+            <!-- Profile Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+
+                    <img id="avatar" src="" class="w-36 h-36 rounded-full border-4 border-white shadow-lg">
+
+                    <div class="flex-1">
+
+                        <div class="flex justify-between items-start flex-wrap gap-4">
+
+                            <div>
+
+                                <h2 id="name" class="text-3xl font-bold text-gray-800"></h2>
+
+                                <p id="bio" class="text-gray-600 mt-2"></p>
+
+                            </div>
+
+                            <a id="profileLink" target="_blank" class="bg-black text-white px-5 py-3 rounded-xl">
+                                Visit Profile
+                            </a>
+
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+
+                            <div class="bg-gray-100 p-4 rounded-xl text-center">
+                                 <h3 id="repos" class="text-2xl font-bold text-blue-600">
+                                    0
+                                </h3>
+
+                                <p>Repositories</p>
+
+                            </div>
+
+                            <div class="bg-gray-100 p-4 rounded-xl text-center">
+
+                                <h3 id="followers" class="text-2xl font-bold text-blue-600">
+                                    0
+                                </h3>
+
+                                <p>Followers</p>
+
+                            </div>
+
+                            <div class="bg-gray-100 p-4 rounded-xl text-center">
+
+                                <h3 id="following" class="text-2xl font-bold text-blue-600">
+                                    0
+                                </h3>
+
+                                <p>Following</p>
+
+                            </div>
+
+                            <div class="bg-gray-100 p-4 rounded-xl text-center">
+
+                                <h3 id="stars" class="text-2xl font-bold text-blue-600">
+                                    0
+                                </h3>
+
+                                <p>Total Stars</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Chart + Repo -->
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- Chart -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+
+                    <h3 class="text-2xl font-bold mb-4">
+                        Language Distribution
+                    </h3>
+
+                    <canvas id="chart"></canvas>
+
+                </div>
+
+                <!-- Repositories -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+
+                    <h3 class="text-2xl font-bold mb-4">
+                        Top Repositories
+                    </h3>
+
+                    <div id="repoList" class="space-y-4"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
